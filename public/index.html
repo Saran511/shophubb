@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopHub — Your premium online shopping destination for quality products at unbeatable prices. Fast delivery, secure payments, and 24/7 support.">
+    <meta name="keywords" content="shopping, ecommerce, products, online store, buy online, fashion, electronics, premium">
+    <meta name="author" content="ShopHub">
+    <meta name="theme-color" content="#0F0F1A">
+    <title>ShopHub — Premium E-Commerce Store</title>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/favicon.svg">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 small">
+                    <i class="bi bi-truck"></i> Free shipping on orders over $50 &bull; <i class="bi bi-shield-check" style="color: #00D4AA; margin-left: 4px;"></i> Secure checkout
+                </div>
+                <div class="col-md-6 text-end small">
+                    <a href="tel:1-800-SHOP-HUB" class="text-decoration-none me-3"><i class="bi bi-telephone"></i> 1-800-SHOP-HUB</a>
+                    <a href="mailto:support@shophub.com" class="text-decoration-none"><i class="bi bi-envelope"></i> support@shophub.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#/" id="brand-logo">
+                <i class="bi bi-shop"></i> ShopHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Center Search Bar -->
+                <div class="mx-auto flex-grow-1 px-3" style="max-width: 420px;">
+                    <div class="input-group">
+                        <input type="text" class="form-control form-control-sm" id="topSearchInput" placeholder="Search for products, brands...">
+                        <button class="btn btn-outline-primary btn-sm" type="button" id="topSearchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Navigation Items -->
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/" id="nav-home"><i class="bi bi-house-door"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/products" id="nav-shop"><i class="bi bi-grid"></i> Shop</a>
+                    </li>
+                
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/wishlist" id="wishlistLink" style="display:none;">
+                            <i class="bi bi-heart"></i> Wishlist <span class="badge bg-danger" id="wishlistCount" style="display:none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#/cart" id="nav-cart">
+                            <i class="bi bi-bag"></i> Cart 
+                            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="cartCount" style="display:none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="adminLink" style="display:none;">
+                        <a class="nav-link" href="#/admin">
+                            <i class="bi bi-speedometer2"></i> Admin
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" id="sellerLink" style="display:none;">
+                        <a class="nav-link dropdown-toggle position-relative" href="#" id="sellerMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Seller Portal">
+                            <i class="bi bi-shop" style="font-size: 1.3rem;"></i>
+                            <span class="seller-badge bg-success">Seller</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end seller-dropdown" aria-labelledby="sellerMenu">
+                            <li><a class="dropdown-item" href="#/seller-dashboard"><i class="bi bi-graph-up"></i> Dashboard</a></li>
+                            <li><a class="dropdown-item" href="#/seller/products"><i class="bi bi-box"></i> My Products</a></li>
+                            <li><a class="dropdown-item" href="#/seller/profile"><i class="bi bi-shop-window"></i> Store Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#/profile"><i class="bi bi-gear"></i> Settings</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown" id="accountDropdown" style="display:none;">
+                        <a class="nav-link dropdown-toggle" href="#" id="accountMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountMenu">
+                            <li><a class="dropdown-item" href="#/profile"><i class="bi bi-person"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="#/orders"><i class="bi bi-box"></i> My Orders</a></li>
+                            <li><a class="dropdown-item" href="#/wishlist"><i class="bi bi-heart"></i> Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" id="authLink">
+                        <a class="nav-link btn btn-sm btn-primary text-white ms-2" href="#/login">
+                            <i class="bi bi-person-check"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" style="position: fixed; top: 80px; right: 20px; z-index: 9999; max-width: 400px;"></div>
+
+    <!-- Main Content -->
+    <main id="app" class="min-vh-100"></main>
+
+    <!-- Footer -->
+    <footer class="text-white mt-0 pt-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3" style="font-size: 1.5rem;">
+                        <i class="bi bi-shop"></i> ShopHub
+                    </h5>
+                    <p class="small mb-3" style="color: rgba(255,255,255,0.5); line-height: 1.8;">Your premium online shopping destination for quality products at unbeatable prices. Shop with confidence — powered by the latest technology.</p>
+                    <div class="mt-3">
+                        <h6 class="small fw-bold mb-2" style="color: rgba(255,255,255,0.7);">Follow Us</h6>
+                        <a href="#" class="text-decoration-none me-3" style="color: rgba(255,255,255,0.5);"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-decoration-none me-3" style="color: rgba(255,255,255,0.5);"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-decoration-none me-3" style="color: rgba(255,255,255,0.5);"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.5);"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#/" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Home</a></li>
+                        <li class="mb-2"><a href="#/products" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Shop All</a></li>
+                        <li class="mb-2"><a href="#/products?sort=price-low" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Sale</a></li>
+                        <li class="mb-2"><a href="#/products?sort=rating" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Best Sellers</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Customer Care</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Contact Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Shipping Info</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">Returns</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.5);">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <p class="small mb-2" style="color: rgba(255,255,255,0.5);">
+                        <i class="bi bi-telephone"></i> 1-800-SHOP-HUB (1-800-746-7482)
+                    </p>
+                    <p class="small mb-2" style="color: rgba(255,255,255,0.5);">
+                        <i class="bi bi-envelope"></i> support@shophub.com
+                    </p>
+                    <p class="small mb-3" style="color: rgba(255,255,255,0.5);">
+                        <i class="bi bi-geo-alt"></i> 123 Shopping Street, Commerce City, CC 12345
+                    </p>
+                    <p class="small" style="color: rgba(255,255,255,0.5);">
+                        <strong style="color: rgba(255,255,255,0.7);">Hours:</strong> Mon - Fri: 9AM - 6PM EST<br>
+                        Sat - Sun: 10AM - 4PM EST
+                    </p>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.08);">
+
+            <div class="row align-items-center py-3">
+                <div class="col-md-6 small" style="color: rgba(255,255,255,0.4);">
+                    <p>&copy; 2024 ShopHub. All rights reserved. Crafted with <i class="bi bi-heart-fill" style="color: #FF6B9D;"></i></p>
+                </div>
+                <div class="col-md-6 text-end small">
+                    <a href="#" class="text-decoration-none me-3" style="color: rgba(255,255,255,0.4);">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none me-3" style="color: rgba(255,255,255,0.4);">Terms of Service</a>
+                    <a href="#" class="text-decoration-none" style="color: rgba(255,255,255,0.4);">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App JS -->
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/pages.js"></script>
+
+    <!-- Initialize App -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Initialize top search
+            const topSearchBtn = document.getElementById('topSearchBtn');
+            const topSearchInput = document.getElementById('topSearchInput');
+            
+            if (topSearchBtn && topSearchInput) {
+                topSearchBtn.addEventListener('click', () => {
+                    const query = topSearchInput.value.trim();
+                    if (query) {
+                        window.location.hash = `/products?search=${encodeURIComponent(query)}`;
+                        topSearchInput.value = '';
+                    }
+                });
+                
+                topSearchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const query = topSearchInput.value.trim();
+                        if (query) {
+                            window.location.hash = `/products?search=${encodeURIComponent(query)}`;
+                            topSearchInput.value = '';
+                        }
+                    }
+                });
+            }
+
+            // Intersection Observer for fade-in animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe existing fade-in elements
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+            // Re-observe when new content is loaded (hash change)
+            window.addEventListener('hashchange', () => {
+                setTimeout(() => {
+                    document.querySelectorAll('.fade-in-up:not(.visible)').forEach(el => observer.observe(el));
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
